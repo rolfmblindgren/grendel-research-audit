@@ -31,3 +31,7 @@ Andre artikkel med statcheck-treff: [PMC4588418](https://pmc.ncbi.nlm.nih.gov/ar
 ## Ny sporbarhet
 
 Neste dedikerte utviklingskjøring eksporterer segmentordinal, SHA-256 av statchecks råtreff, flags og eventuelt eksakt råtekstmatch med Grendel i samme segment. Ingen rå artikkeltekst lagres som CI-artefakt. Manglende eksakt match kan skyldes forskjellig formatering eller ekstraksjon; det er ikke en falsk negativ. Manuell kildekobling kreves for semantisk ekvivalens. Utviklingssettet er ikke blindet; ikke bruk det som uavhengig referanse. Uavhengig dobbeltvurdering og låsing av pilotprotokoll gjenstår. Hovedutvalget er urørt.
+
+## Oppfølging etter PR #8
+
+[CI 52953696618](https://github.com/rolfmblindgren/grendel-research-audit/actions/runs/52953696618) bestod alle fire jobber. Begge statcheck-treff hadde eksakt råteksthash og samme segmentordinal som én Python-kandidat hver. PMC4429327 segment 101: statcheck error TRUE, decision_error FALSE; Grendel consistent_under_assumptions. PMC4588418 segment 20: statcheck error FALSE, decision_error FALSE; Grendel not_checkable. Dermed er de to foreløpige kildekoblingene ovenfor bekreftet på treffnivå. Uavhengig menneskelig vurdering av statistisk kontekst gjenstår. Ingen sensitivitet kan estimeres ut fra disse to koblingene.
