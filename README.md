@@ -171,3 +171,24 @@ Krever R/statcheck 1.6.1. Det faste utviklingsmanifestet binder de ti 2015-artik
 **Rettelse etter første CI-kjøring:** 7/10 artikler ble kjørt, tre ble avvist etter kildeinnhenting (PMC4505991, PMC4588418, PMC4591510). Statcheck returnerte ett kandidatflagg (PMC4429327), ingen signifikansbeslutningsflagg blant de sju. Kandidaten må vurderes manuelt. Ny innhenting fra den opprinnelige NCBI OAI-kilden bestod uendret teksthash for alle tre avviste artikler lokalt. Manifestet angir nå opprinnelig leverandør; verifikasjon skjer før eventuell overgang til alternativ kilde. Ingen teksthash eller nevnere er endret. Begge kilder må avvises hvis ingen samsvarer. Se [første CI-kjøring](https://github.com/rolfmblindgren/grendel-research-audit/actions/runs/52947763639).
 
 Komplett kjøring: 10/10, 2 statcheck-treff, 1 flagg, ingen beslutningsflagg ([CI 52948883987](https://github.com/rolfmblindgren/grendel-research-audit/actions/runs/52948883987)). [Utforskende krysskontroll og kildeeksempel](protocol/development-statcheck-review.md). Ny sporbarhet binder hvert statcheck-treff til segmentordinal og råtreffhash og rapporterer eksakt råtekstmatch i samme segment, men ikke automatisk semantisk kobling. Ingen rå artikkeltekst i CI-artefakt; ingen validert feilrate.
+
+## Uavhengig dobbeltvurdering og adjudikasjon (v0.10)
+
+[Utkast til valideringskodebok](protocol/validation-codebook.md). De ti eksponerte utviklingsartiklene er kalibrering; en ny separat 2015-prøve foreslås for blindet validering, ikke hovedutvalget. Ingen nye artikler er hentet eller vurdert.
+
+Etter at A og B har låst hver sin komplette kildebaserte vurdering (se v0.6), skal en tredje vurderer avklare forskjellene før maskinresultatene åpnes:
+
+```bash
+python -m src.reference_pair prepare --bundle runs/source-only \
+  --a runs/A/reference.csv runs/A/completion.csv runs/A/lock.json \
+  --b runs/B/reference.csv runs/B/completion.csv runs/B/lock.json \
+  --out runs/adjudication
+# C fyller adjudication-map.csv, adjudicated.csv og completion.csv.
+python -m src.reference_pair finalize --bundle runs/source-only \
+  --a runs/A/reference.csv runs/A/completion.csv runs/A/lock.json \
+  --b runs/B/reference.csv runs/B/completion.csv runs/B/lock.json \
+  --final runs/adjudication/adjudicated.csv --completion runs/adjudication/completion.csv \
+  --mapping runs/adjudication/adjudication-map.csv --out runs/adjudication-locked
+```
+
+Bruk adjudication-locked/reference-lock.json med den eksisterende reference link/score-flyten. Pair-receipt.json knytter begge opprinnelige låser, fullstendig adjudikasjonskart, endelig referanselås og samsvarstall. Ingen maskinresultater brukes i dette trinnet. Fysiske låser og ulike ID-er beviser ikke at menneskene har arbeidet uavhengig. Syntetiske tester alene etablerer ikke gyldighet i forskning.
