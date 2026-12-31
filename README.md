@@ -159,3 +159,11 @@ EIBI: [foreløpig kohortkart](protocol/eibi-cohort-map.md) er utarbeidet uten en
 ## Utviklingskjøring v0.7
 
 Ti utviklingsartikler (2015) er hentet og analysert maskinelt, med 305 kandidater og 3 034 kilde-regioner. Se [kjøringslogg](protocol/development-run-v0.7.md). Ett manuelt initiert eksempel på sprikende deltakerantall og betinget ANOVA/post-hoc-inkonsistens ble dokumentert mot utgiverens artikkel. Dette er en utforskende kontroll, ikke et maskinelt treff eller en estimert feilrate. `src.followup` gir etterprøvbare regnestykker, men krever verifiserte forutsetninger og manuell kildekobling. Ingen påstand om uredelighet. Hovedutvalget er fortsatt urørt.
+
+## Uavhengig statcheck-kjøring på utviklingsartiklene (v0.8)
+
+```bash
+python -m src.statcheck_dev --local-root runs --out runs/statcheck-development
+```
+
+Krever R/statcheck 1.6.1. Det faste utviklingsmanifestet binder de ti 2015-artiklene til SHA-256 for nøyaktig ordnet tekstgrunnlag (segmenttype og tekst; XPath kan variere med OAI-innpakning). Kildeidentitet, lisensopplysning, segmentantall og teksthash kontrolleres før R. Uten `--local-root` hentes kildene på nytt med samme kontroll. Endret tekst, utilgjengelig fulltekst eller feil i R rapporteres som ufullstendig kjøring, aldri som null treff. CI-jobben kjører bare på den dedikerte utviklings-PR-en og arkiverer kun summerte numeriske resultater, ikke rå artikkeltekst. Treff og feilflagging fra statcheck er kandidater, ikke manuelt bekreftede feil. En sammenlikning av antall treff er heller ikke et mål på sensitivitet.
