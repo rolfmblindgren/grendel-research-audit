@@ -37,7 +37,7 @@ make statcheck-dev
 Rscript R/statcheck_segments.R runs/synthetic/segments.csv runs/synthetic/statcheck.csv
 ```
 
-R kunne ikke kjøres i miljøet der denne prototypen ble opprettet. R-integrasjonen og avhengighetene må testes på en R-maskin før milepælen kan kalles fullført. For en senere låst analyse skal også renv.lock og systemavhengigheter fryses. [statcheck](https://cran.r-project.org/web/packages/statcheck/refman/statcheck.html)
+R kunne ikke kjøres lokalt under utviklingen av v0.1, men den syntetiske integrasjonstesten bestod på [GitHub Actions](https://github.com/rolfmblindgren/grendel-research-audit/actions/runs/52938697529). R/statcheck må fortsatt testes mot utviklingsartiklene. For en senere låst analyse skal også renv.lock og systemavhengigheter fryses. [statcheck](https://cran.r-project.org/web/packages/statcheck/refman/statcheck.html)
 
 ## Hva prototypen gjør
 
@@ -61,8 +61,28 @@ Ingen treff er ikke det samme som ingen feil. Regex dekker ikke all notasjon, ta
 
 1. Kjør R-adapteren med syntetiske og ekte utviklingsartikler.
 2. Implementer manifest/paginering og de forhåndsdefinerte utvalgsreglene.
-3. Implementer GRIM og GRIMMER med separate fasitdata og verifikasjon.
-4. Utvid testen til minst 100 positive og 100 negative syntetiske eksempler per regel.
+3. Kjør GRIM og GRIMMER på kildeankrede, manuelt kvalitetssikrede opplysninger fra utviklingsartiklene.
+4. Valider kontrollene videre, inkludert p-verdikontrollen på minst 100 positive og 100 negative syntetiske eksempler per hovedregel.
 5. Rekrutter uavhengig vurderer og frys kodebok/protokoll før hovedutvalget.
 
 Ingen API-nøkkel eller språkmodell trengs for denne prototypen.
+
+## GRIM og GRIMMER (v0.2)
+
+Kjør den selvstendige kontrollen på strukturert, kildeankret CSV:
+
+```bash
+make granularity-test
+python src/granularity.py tests/granularity_fixture.csv --out runs/granularity/checks.csv
+```
+
+Se `tests/granularity_fixture.csv` for felter. Opplysningene skal kontrolleres manuelt mot original XML før de brukes. CSV-kontrollen krever artikkel-ID, kildeankre for middelverdi, n, skalainfo og SD, samt artikkelhash; den kontrollerer at feltene finnes, men verifiserer ikke automatisk at ankrene viser riktig statistikk. Den oppfinner ikke n, antall items eller skalagrenser. Numeriske verdier leses som tekst for å bevare rapportert presisjon.
+
+- GRIM: eksakt rasjonell kontroll av heltallssummer for uvektede heltallsobservasjoner eller uvektede, komplette itemgjennomsnitt. Kjente heltallige grenser kan oppgis.
+- GRIMMER: begrenset til heltallige observasjoner, dokumentert utvalgs-SD med n−1 i nevneren, og kjent n. Beregner heltallskrav for sum og kvadratsum, paritet og analytiske momentgrenser. Deretter eksakt enumerasjon av oppnåelige momenter med en eksplisitt ressursgrense. Hvis bare nødvendige betingelser passerer, rapporteres `not_checkable` i stedet for å hevde konsistens. Når en eksakt kombinatorisk søking fullføres, kan resultatet gi et momentvitne eller et bevis på umulighet innen forutsetningene.
+- Avrundingsintervallene er lukkede, med begge tie-konvensjoner tillatt; dette er konservativt.
+- Positive og negative syntetiske eksempler: 100 av hver for hver av de to kontrollene (400 testtilfeller, generert med faste seeds), samt grense- og provenienstester. GRIMMER-fasiten er uavhengig, full enumerasjon av små datasett. Ingen kontroll av et faktisk forskningsresultat er ennå gjort med disse reglene.
+
+Kildene er Brown & Heathers (2017), [GRIM](https://doi.org/10.1177/1948550616673876); Anaya (2016), [GRIMMER](https://doi.org/10.7287/peerj.preprints.2400v1); og [Analytic-GRIMMER i scrutiny](https://cran.rstudio.com/web/packages/scrutiny/vignettes/grimmer.html). Python-implementeringen er uavhengig og skal kryssvalideres mot R/scrutiny før protokollfrys.
+
+GRIMMEST (granularitetskontroll av teststatistikker) er en mulig utforskende utvidelse. Anaya omtalte den i [2017](https://statmodeling.stat.columbia.edu/2017/02/08/authority-figures-spread-happy-talk-still-dont-get-it/). Den er ikke implementert eller del av det primære pilotendepunktet.

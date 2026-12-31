@@ -12,3 +12,7 @@ audit-dev:
 	$(PYTHON) src/audit.py audit runs/PMC4588418/source.xml --out runs/PMC4588418
 statcheck-dev:
 	Rscript R/statcheck_segments.R runs/PMC4588418/segments.csv runs/PMC4588418/statcheck.csv
+
+.PHONY: granularity-test
+granularity-test:
+	$(PYTHON) src/granularity.py tests/granularity_fixture.csv --out runs/granularity/checks.csv
