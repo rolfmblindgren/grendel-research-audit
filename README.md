@@ -155,3 +155,7 @@ python -m src.reference score --bundle runs/reference-A --reference runs/adjudic
 Lås og korpusbinding avviser endrede referansedata, ukjente kildeankere, manglende komplett gjennomgang og manglende koblinger. Låsen beviser ikke at vurdereren var uavhengig eller faktisk fant alle resultater; dette krever arbeidsprosedyre. For teststatistikk/p-verdi beregnes dekningsgrad, deduplisert ekstraksjonspresisjon, betinget sensitivitet/spesifisitet blant klassifiserte kontrollerbare resultater, klassifikasjonsdekning og samlet gjenfinningsrate for referansebekreftede avvik (også manglende/uklassifiserte). Ikke-kontrollerbare referanseenheter rapporteres separat. Udefinerte nevnere gir null (JSON null, ikke null prosent). Ingen reell fasit eller validitetsestimat er etablert. GRIM/GRIMMER trenger en egen referansekodebok.
 
 EIBI: [foreløpig kohortkart](protocol/eibi-cohort-map.md) er utarbeidet uten endring av ADHD-protokollen.
+
+## Utviklingskjøring v0.7
+
+Ti utviklingsartikler (2015) er hentet og analysert maskinelt, med 305 kandidater og 3 034 kilde-regioner. Se [kjøringslogg](protocol/development-run-v0.7.md). Ett manuelt initiert eksempel på sprikende deltakerantall og betinget ANOVA/post-hoc-inkonsistens ble dokumentert mot utgiverens artikkel. Dette er en utforskende kontroll, ikke et maskinelt treff eller en estimert feilrate. `src.followup` gir etterprøvbare regnestykker, men krever verifiserte forutsetninger og manuell kildekobling. Ingen påstand om uredelighet. Hovedutvalget er fortsatt urørt.
