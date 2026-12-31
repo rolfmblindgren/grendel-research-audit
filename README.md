@@ -113,3 +113,24 @@ python -m src.manifest --out runs/dev-manifest-new
 CLI-en henter kun utviklingsåret 2015. Cursor-paginering (side på inntil 1000, lite-metadata) lagrer råsvar, søk, tidspunkt og SHA-256. Et endret treffantall, gjentatt kilde-ID/cursor eller ufullstendig resultat gjør opptaket ugyldig. Identiteter dedupliseres via normalisert DOI og PMCID, med eksplisitt konfliktstatus. Kandidatene sorteres etter SHA-256 av en fast seed og kanonisk ID, uavhengig av API-rekkefølgen. Utvalg skjer først etter dokumentert manuell vurdering i rangrekkefølge; ingen kan hoppes over før målantallet er nådd. Manifest og vurderingsskjema opprettes separat og overskrives ikke.
 
 Utviklingssøk 31.12.2026: første flersidesøk avvist på grunn av duplikat og avvik i antall. En ny enkeltforespørsel gav 410 unike kandidater, ingen identitetskonflikter. Manifestets SHA-256: `f34a916e5c75963a69dec1f3e7ab7430e89b2659799550351109743b8e03210c`. Dette er ikke 410 bekreftet kvalifiserte artikler. Ingen er manuelt vurdert i manifestet. Råmetadata og vurderingsskjema er lokale; reproduksjon av samme manifest krever samme arkiverte råsvar, ikke bare en ny live-forespørsel. Hovedutvalget er ikke hentet.
+
+## Lokalt vurderingsverktøy (v0.5)
+
+```bash
+python -m src.review runs/PMC* --db runs/review-adhd-dev.sqlite
+# Åpne http://127.0.0.1:8765 på samme maskin
+```
+
+For syntetisk prøvekjøring:
+```bash
+make synthetic
+python -m src.review runs/synthetic --xml tests/synthetic.xml --db runs/review-synthetic.sqlite
+```
+
+Kandidatlisten viser kildeankre, kildeutdrag og de ekstraherte tallene. Rå XML, segmenthash og tegnposisjon kontrolleres for teksttreff; tabellankere må løses entydig og kildehash må stemme. Det verifiserer ikke automatisk at en tabellinnehold er tolket riktig. Automatisk resultat er skjult til første vurdering er lagret. Vurderer, beslutning, begrunnelse og UTC-tid lagres i SQLite med unik kandidat/vurderer-kombinasjon og binding til kandidatsettets hash. Eksport er JSON. Bruk separate databaser til uavhengige vurderere, siden dette er et lokalt enbrukerverktøy og ikke en autentisert, blindet flerbrukerapp. Serveren er begrenset til loopback; ikke publiser rådata eller gjør tjenesten tilgjengelig på internett.
+
+Deskriptive kandidater kan godkjennes for videre granularitetsvurdering, men dette er ikke en GRIM/GRIMMER-dom. Alle ikke-kontrollerbare kandidater må beholde denne statusen til nødvendige forutsetninger er bekreftet. Automatisk resultat er kun en referanse. Deduplisering på tvers av tekst og tabell krever manuell identifisering av samme resultat.
+
+**Validering:** En egen vurderer må telle alle relevante rapporterte tester i et avgrenset referansesett uten å bruke kandidatlisten, inkludert tester ekstraktoren ikke fant. Deretter kobles referanseenheter til kandidater via artikkelhash, kildeanker og resultatidentitet. To uavhengige vurderinger og avklaring av uenighet før sammenlikning med automatisk resultat. Evaluer ekstraksjonsdekning separat fra feilklassifisering; rapporter TP/FP/FN/TN, usikkerhet og andel ikke kontrollerbare. Kandidatlisten alene kan ikke estimere sensitivitet eller spesifisitet. Ingen vurderinger av de reelle kandidatene er gjennomført ennå.
+
+Separat fremtidig spor: [EIBI – revisjonsplan](protocol/eibi-research-track.md). ADHD-protokollen er uendret.
