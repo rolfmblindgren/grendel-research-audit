@@ -1,0 +1,72 @@
+[
+  {
+    "pmcid": "PMC4298102",
+    "segments": 509,
+    "input_sha256": "e6dbc2cc222f62b62cac08e81606e3ac68b7c0f7d19ea03c0ad0a51a7a9248e2",
+    "original_raw_sha256": "2640a4da388707cb4226b9b681548d4ed5da559521f18cb8ade986c246a42800",
+    "preferred_source": "ncbi_oai"
+  },
+  {
+    "pmcid": "PMC4429327",
+    "segments": 113,
+    "input_sha256": "3536f955e780949be9111738f0eb30618fc0d9f54f46d5e3ff8e126acdc928a6",
+    "original_raw_sha256": "5e4a2392bd090f94e429035d696860cf5aec1adbf0e94f63af563693c115d5ab",
+    "preferred_source": "europe_pmc"
+  },
+  {
+    "pmcid": "PMC4505991",
+    "segments": 143,
+    "input_sha256": "1f993b917b5a2c7c4b353d0579d6244ddc4f8ae1c9199c0524c6c3c628556cfe",
+    "original_raw_sha256": "168524e26f841922942f2c69dbf4e60be37226a780ac6b28f44fa49790d1f3b5",
+    "preferred_source": "ncbi_oai"
+  },
+  {
+    "pmcid": "PMC4519336",
+    "segments": 162,
+    "input_sha256": "0cb39855f500ee597625cf4cc7b4c35b4821648dadf87df7787d7bddc22f8b46",
+    "original_raw_sha256": "b2a20a238209e1607f153b7dfcc7e3ff895069a1185f708e71d1c00ef59db455",
+    "preferred_source": "europe_pmc"
+  },
+  {
+    "pmcid": "PMC4569813",
+    "segments": 388,
+    "input_sha256": "2182c626320f37b10332db044d2bb8bab13f671d28ec1e5ef08c4fd8a9e31241",
+    "original_raw_sha256": "4b275a1323de6e2d30f2265126f060f5042503c6c84900662f8dc29e1837823b",
+    "preferred_source": "europe_pmc"
+  },
+  {
+    "pmcid": "PMC4576517",
+    "segments": 257,
+    "input_sha256": "ca5b2ea115211ea338b9915c2c86c3738b085b9031a4e71220cba1928f9a562c",
+    "original_raw_sha256": "c03e937e70ec0d534cc7f1be276378be205a4897894b031ad039bc529c16d6b8",
+    "preferred_source": "ncbi_oai"
+  },
+  {
+    "pmcid": "PMC4588418",
+    "segments": 59,
+    "input_sha256": "a9760650ebfa0afaf8fbefd8277d353d5141c294b572eee04527867eeadff72b",
+    "original_raw_sha256": "2f42fca71b867a56224698f9a85990c2f6caf2731577b4a41a4f436dc4610d97",
+    "preferred_source": "ncbi_oai"
+  },
+  {
+    "pmcid": "PMC4591510",
+    "segments": 142,
+    "input_sha256": "d4eae30441a49730d0c069e21dec1313dd8013531d1f344a8eb9ade33dbd348e",
+    "original_raw_sha256": "a15e9a409824a64c429b2076b9cb8743db98ab9ef297ead987213ef3f54c18d0",
+    "preferred_source": "ncbi_oai"
+  },
+  {
+    "pmcid": "PMC4615933",
+    "segments": 184,
+    "input_sha256": "2ceef401b8ad69a1a7b0144debf0beade829f529a0146da662b0fc6eee739e98",
+    "original_raw_sha256": "d441ed98b3c47fe5a1f9624fb7563339bda0441364746c8ce9139c3e5d92dde5",
+    "preferred_source": "ncbi_oai"
+  },
+  {
+    "pmcid": "PMC4620316",
+    "segments": 15,
+    "input_sha256": "b7d67750091f843669bf818ee0eb52181cdaaff187f1fdcc4efa022031fe08d6",
+    "original_raw_sha256": "d59a7ec793cf4994883253ccd6aed3fe901f6fc0a5b891b841f38b94565d1005",
+    "preferred_source": "ncbi_oai"
+  }
+]
