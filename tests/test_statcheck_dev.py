@@ -26,3 +26,23 @@ class StatcheckDevTests(TestCase):
         with TemporaryDirectory() as d:
             p=Path(d)/"report.csv";p.write_text("foo,bar\n1,2\n")
             with self.assertRaises(ValueError):summarize(p)
+
+    def test_fallback_rejects_changed_text_and_accepts_expected(self):
+        from unittest.mock import patch
+        from src.statcheck_dev import retrieve_matching
+        xml=b"<article><front><article-meta><article-id pub-id-type='pmc'>123</article-id><permissions><license>CC BY</license></permissions></article-meta></front><body><p>Example</p></body></article>"
+        expected={"segments":1,"input_sha256":input_hash([{"source_type":"p","text":"Example"}]),"preferred_source":"ncbi_oai"}
+        with TemporaryDirectory() as d, patch("src.statcheck_dev.fetch",side_effect=[xml.replace(b"Example",b"Changed"),xml]) as fetch:
+            raw,rows,attempts=retrieve_matching("PMC123",expected,Path(d))
+            self.assertEqual(raw,xml)
+            self.assertEqual(attempts[0]["reason"],"statcheck input differs from development snapshot")
+            self.assertEqual(attempts[1]["status"],"verified")
+            self.assertIn("ncbi.nlm.nih.gov",fetch.call_args_list[0].args[0])
+    def test_fallback_fails_closed(self):
+        from unittest.mock import patch
+        from src.statcheck_dev import retrieve_matching
+        expected={"segments":1,"input_sha256":"not-matching","preferred_source":"europe_pmc"}
+        with TemporaryDirectory() as d, patch("src.statcheck_dev.fetch",side_effect=RuntimeError("network failure")):
+            with self.assertRaisesRegex(RuntimeError,"No provider"):
+                retrieve_matching("PMC123",expected,Path(d))
+            self.assertFalse((Path(d)/"source.xml").exists())

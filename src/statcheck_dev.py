@@ -9,7 +9,8 @@ import json
 import re
 import subprocess
 from pathlib import Path
-from src.audit import parse_xml, get_article, metadata, segments, digest, download, write_csv, utc
+from urllib.parse import urlencode
+from src.audit import parse_xml, get_article, metadata, segments, digest, fetch, EPMC, OAI, write_csv, utc
 
 def input_hash(rows):
     # Ignore container-dependent XPath (OAI envelope), not order/type/text.
@@ -25,6 +26,34 @@ def verified_segments(raw, pmcid, expected):
     if len(rows)!=expected["segments"] or input_hash(rows)!=expected["input_sha256"]:
         raise ValueError("statcheck input differs from development snapshot")
     return rows
+
+def retrieve_matching(pmcid, expected, work):
+    """Try the original provider first, then the alternate, but accept only identical input."""
+    if not re.fullmatch(r"PMC\d+",pmcid):raise ValueError("invalid PMCID")
+    sources={"europe_pmc":EPMC+f"/{pmcid}/fullTextXML",
+             "ncbi_oai":OAI+"?"+urlencode({"verb":"GetRecord","identifier":"oai:pubmedcentral.nih.gov:"+pmcid[3:],"metadataPrefix":"pmc"})}
+    preferred=expected.get("preferred_source","europe_pmc")
+    if preferred not in sources:raise ValueError("unknown preferred source")
+    attempts=[]
+    for provider in [preferred]+[x for x in sources if x!=preferred]:
+        event={"provider":provider}
+        try:
+            raw=fetch(sources[provider],attempts=1)
+            event["raw_sha256"]=digest(raw)
+            rows=verified_segments(raw,pmcid,expected)
+            event["status"]="verified"
+            attempts.append(event)
+            (work/"retrieval.json").write_text(json.dumps(attempts,indent=2))
+            (work/"source.xml").write_bytes(raw)
+            return raw,rows,attempts
+        except Exception as e:
+            event.update(status="rejected",reason=type(e).__name__)
+            # Only known validation errors are exposed, never response bodies.
+            if isinstance(e,ValueError) and str(e) in {"article identity mismatch","explicit license missing","statcheck input differs from development snapshot"}:
+                event["reason"]=str(e)
+            attempts.append(event)
+    (work/"retrieval.json").write_text(json.dumps(attempts,indent=2))
+    raise RuntimeError("No provider returned matching frozen input")
 
 def summarize(path):
     with path.open(encoding="utf-8-sig",newline="") as f:
@@ -58,11 +87,12 @@ def run(manifest,out,local_root=None):
         status={"pmcid":pmcid,"expected_segments":item["segments"],"status":"not_run"}
         try:
             if local_root is None:
-                download(pmcid,work)
-                raw=(work/"source.xml").read_bytes()
-            else:raw=(local_root/pmcid/"source.xml").read_bytes()
+                raw,rows,attempts=retrieve_matching(pmcid,item,work)
+                status["retrieval_attempts"]=attempts
+            else:
+                raw=(local_root/pmcid/"source.xml").read_bytes()
+                rows=verified_segments(raw,pmcid,item)
             status["raw_sha256"]=digest(raw)
-            rows=verified_segments(raw,pmcid,item)
             write_csv(work/"segments.csv",rows,["anchor","source_type","text"])
             # No raw source extracts in public runner logs.
             p=subprocess.run(["Rscript","R/statcheck_segments.R",str(work/"segments.csv"),str(work/"statcheck.csv")],
@@ -74,6 +104,8 @@ def run(manifest,out,local_root=None):
         except Exception as e:
             # Network/system exceptions can include untrusted response details; no raw contents in summary.
             status.update(status="not_completed",reason=type(e).__name__)
+            if (work/"retrieval.json").is_file():
+                status["retrieval_attempts"]=json.loads((work/"retrieval.json").read_text())
             (work/"failure.txt").write_text(str(e))
         summary.append(status)
         print(json.dumps(status),flush=True)
