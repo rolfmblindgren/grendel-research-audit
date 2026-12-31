@@ -1,0 +1,11 @@
+<article>
+  <body>
+    <sec>
+      <title>Synthetic summaries; not research data</title>
+      <p id="scale">Four integer observations, each in the range 1–5; sample standard deviation with n−1 divisor.</p>
+      <p id="valid">n=4, mean=1.25, sample SD=0.50.</p>
+      <p id="invalid_mean">n=4, mean=1.20, sample SD=0.50.</p>
+      <p id="invalid_sd">n=4, mean=1.25, sample SD=0.20.</p>
+    </sec>
+  </body>
+</article>

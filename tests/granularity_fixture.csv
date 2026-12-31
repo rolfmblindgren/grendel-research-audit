@@ -1,0 +1,4 @@
+article_id,source_anchor,n_anchor,scale_anchor,sd_anchor,article_sha256,mean,sd,n,items,lower,upper,data_type,sd_definition
+synthetic-granularity,//*[@id='valid'],//*[@id='valid'],//*[@id='scale'],//*[@id='valid'],6d5e7ba9f3470a92765bfd937b32ceddef09825cc3a9dcab78d230db85b4406d,1.25,0.50,4,1,1,5,integer,sample
+synthetic-granularity,//*[@id='invalid_mean'],//*[@id='invalid_mean'],//*[@id='scale'],//*[@id='invalid_mean'],6d5e7ba9f3470a92765bfd937b32ceddef09825cc3a9dcab78d230db85b4406d,1.20,0.50,4,1,1,5,integer,sample
+synthetic-granularity,//*[@id='invalid_sd'],//*[@id='invalid_sd'],//*[@id='scale'],//*[@id='invalid_sd'],6d5e7ba9f3470a92765bfd937b32ceddef09825cc3a9dcab78d230db85b4406d,1.25,0.20,4,1,1,5,integer,sample
