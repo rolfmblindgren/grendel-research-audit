@@ -1,16 +1,17 @@
 """Run R/statcheck on the fixed ten-paper development corpus, never the pilot.
 
 Raw article text and per-segment outputs remain in the run directory. The public
-CI summary contains only article IDs, counts, hashes and tool versions.
+CI summary contains only article IDs, counts, segment ordinals, flags, hashes and tool versions.
 """
 import argparse
 import csv
+from collections import Counter
 import json
 import re
 import subprocess
 from pathlib import Path
 from urllib.parse import urlencode
-from src.audit import parse_xml, get_article, metadata, segments, digest, fetch, EPMC, OAI, write_csv, utc
+from src.audit import audit_article, parse_xml, get_article, metadata, segments, digest, fetch, EPMC, OAI, write_csv, utc
 
 def input_hash(rows):
     # Ignore container-dependent XPath (OAI envelope), not order/type/text.
@@ -75,6 +76,34 @@ def summarize(path):
         "unclassified":sum(r.get("error") not in {"TRUE","FALSE"} for r in rows),
         "decision_unclassified":sum(r.get("decision_error") not in {"TRUE","FALSE"} for r in rows)}
 
+def compare_hits(path, rows, python_hits):
+    """Exact same-segment/raw match, not semantic linkage or reference truth."""
+    anchors={r["anchor"]:i for i,r in enumerate(rows,1)}
+    if len(anchors)!=len(rows):raise ValueError("duplicate segment anchor")
+    def fingerprint(raw):
+        return digest(raw.encode("utf-8"))
+    index={}
+    per_segment=Counter()
+    for hit in python_hits:
+        key=(anchors[hit["source_anchor"]],fingerprint(hit["raw"]))
+        index.setdefault(key,[]).append(hit["status"])
+        per_segment[key[0]]+=1
+    with path.open(encoding="utf-8-sig",newline="") as f:
+        reader=csv.DictReader(f)
+        if not {"raw","source_anchor","error","decision_error"}.issubset(reader.fieldnames or []):
+            # The empty result has no decision_error field; no data may follow.
+            if list(reader):raise ValueError("missing statcheck evidence fields")
+            return {"python_text_candidates":len(python_hits),"statcheck_hits":[]}
+        evidence=[]
+        for r in reader:
+            ordinal=anchors[r["source_anchor"]]
+            h=fingerprint(r["raw"])
+            evidence.append({"segment_ordinal":ordinal,"raw_sha256":h,
+                             "error":r["error"],"decision_error":r["decision_error"],
+                             "python_same_segment_candidates":per_segment[ordinal],
+                             "python_exact_raw_statuses":index.get((ordinal,h),[])})
+    return {"python_text_candidates":len(python_hits),"statcheck_hits":evidence}
+
 def run(manifest,out,local_root=None):
     expected=json.loads(manifest.read_text())
     if len(expected)!=10 or len({r["pmcid"] for r in expected})!=10:raise ValueError("expected ten unique development articles")
@@ -100,6 +129,8 @@ def run(manifest,out,local_root=None):
             (work/"r.log").write_text(p.stdout+"\n"+p.stderr)
             if p.returncode!=0:raise RuntimeError("R/statcheck failed; inspect local r.log")
             status.update(summarize(work/"statcheck.csv"))
+            _,_,python_hits,_=audit_article(raw)
+            status.update(compare_hits(work/"statcheck.csv",rows,python_hits))
             status.update(status="complete",input_sha256=input_hash(rows))
         except Exception as e:
             # Network/system exceptions can include untrusted response details; no raw contents in summary.

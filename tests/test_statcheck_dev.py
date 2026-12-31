@@ -46,3 +46,26 @@ class StatcheckDevTests(TestCase):
             with self.assertRaisesRegex(RuntimeError,"No provider"):
                 retrieve_matching("PMC123",expected,Path(d))
             self.assertFalse((Path(d)/"source.xml").exists())
+
+    def test_compare_hits_exact_raw_same_anchor_only(self):
+        from src.statcheck_dev import compare_hits
+        rows=[{"anchor":"a"},{"anchor":"b"}]
+        hits=[{"source_anchor":"a","raw":"test","status":"consistent_under_assumptions"},
+              {"source_anchor":"b","raw":"test","status":"not_checkable"}]
+        with TemporaryDirectory() as d:
+            p=Path(d)/"r.csv"
+            p.write_text("source_anchor,raw,error,decision_error\na,test,TRUE,FALSE\nb,other,FALSE,FALSE\n")
+            result=compare_hits(p,rows,hits)
+            self.assertEqual(result["python_text_candidates"],2)
+            first,second=result["statcheck_hits"]
+            self.assertEqual(first["python_exact_raw_statuses"],["consistent_under_assumptions"])
+            self.assertEqual(second["python_exact_raw_statuses"],[])
+            self.assertEqual(second["python_same_segment_candidates"],1)
+            self.assertNotIn("raw",first)
+
+    def test_compare_hits_empty(self):
+        from src.statcheck_dev import compare_hits
+        with TemporaryDirectory() as d:
+            p=Path(d)/"r.csv"
+            p.write_text("source_anchor,raw,error\n")
+            self.assertEqual(compare_hits(p,[],[])["statcheck_hits"],[])
