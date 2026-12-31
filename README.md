@@ -42,7 +42,7 @@ R kunne ikke kjøres lokalt under utviklingen av v0.1, men den syntetiske integr
 ## Hva prototypen gjør
 
 - Utviklingssøk i 2015 (utenfor pilotens 2016–2025).
-- Lagrer første 100 metadataoppføringer, full søkestreng, treffantall, tidspunkt og hash. Dette er ikke full cursor-paginering eller den frosne utvalgstrekningen.
+- Lagrer første 100 metadataoppføringer, full søkestreng, treffantall, tidspunkt og hash. Dette er eldre utviklingssøk; se v0.4 nedenfor for fullstendig kandidatmanifest.
 - Henter en artikkel som XML, avviser ikke-JATS-svar og dokumenterer tekniske feil. Alternativ NCBI-kilde sjekker identitet.
 - Ekstraherer avsnitt og tabellceller uten sammenslåing på tvers av celler. CSV beholder XPath, original statistikk, tegnposisjon og kildehash.
 - Uavhengig SciPy-basislinje rekalkulerer t, F, z, Pearson r med rapporterte frihetsgrader, og khikvadrat i et avgrenset notasjonsspråk. Tar hensyn til avrundingsintervaller for trykt teststatistikk og p-verdi ved likhet. Dette er IKKE statcheck.
@@ -83,7 +83,7 @@ Se `tests/granularity_fixture.csv` for felter. Opplysningene skal kontrolleres m
 - Avrundingsintervallene er lukkede, med begge tie-konvensjoner tillatt; dette er konservativt.
 - Positive og negative syntetiske eksempler: 100 av hver for hver av de to kontrollene (400 testtilfeller, generert med faste seeds), samt grense- og provenienstester. GRIMMER-fasiten er uavhengig, full enumerasjon av små datasett. Ingen kontroll av et faktisk forskningsresultat er ennå gjort med disse reglene.
 
-Kildene er Brown & Heathers (2017), [GRIM](https://doi.org/10.1177/1948550616673876); Anaya (2016), [GRIMMER](https://doi.org/10.7287/peerj.preprints.2400v1); og [Analytic-GRIMMER i scrutiny](https://cran.rstudio.com/web/packages/scrutiny/vignettes/grimmer.html). Python-implementeringen er uavhengig og skal kryssvalideres mot R/scrutiny før protokollfrys.
+Kildene er Brown & Heathers (2017), [GRIM](https://doi.org/10.1177/1948550616673876); Anaya (2016), [GRIMMER](https://doi.org/10.7287/peerj.preprints.2400v1); og [Analytic-GRIMMER i scrutiny](https://cran.rstudio.com/web/packages/scrutiny/vignettes/grimmer.html). Python-implementeringen er uavhengig og er kryssvalidert på syntetiske tilfeller mot R/scrutiny (se v0.3).
 
 GRIMMEST (granularitetskontroll av teststatistikker) er en mulig utforskende utvidelse. Anaya omtalte den i [2017](https://statmodeling.stat.columbia.edu/2017/02/08/authority-figures-spread-happy-talk-still-dont-get-it/). Den er ikke implementert eller del av det primære pilotendepunktet.
 
@@ -100,3 +100,16 @@ Tabellmodulen utvider HTML-tabellen i JATS, inkludert rowspan og colspan, uten �
 Beskrivende kandidater eksporteres til `granularity_candidates.csv` med individuelle ankere for middelverdi, SD og eventuelt rapportert n. Parenteser og ±-notasjon er ikke i seg selv bevis på at tallet er SD; en overskrift med n er heller ikke bevis på effektivt n i hvert resultat. Data_type, scale_anchor, items og sd_definition står derfor tomme til manuell gjennomgang. Ikke send kandidatene rett til GRIM som validerte inngangsdata.
 
 Syntetisk krysskontroll: 400 separat genererte tilfeller (100 positive og 100 negative per regel, med mulig gjentakelse av samme kombinasjon), uten skalagrenser, registrert Python-utfall og forventet utfall fra konstruksjonen. R-skriptet kjører den samme tabellen gjennom scrutiny 1.0.0 med eksplisitt antall desimaler og utvalgs-SD. Eventuelle avvik skal synliggjøres, ikke filtreres bort. CI lagrer både inndata og resultat-CSV som artefakt. Dette utforsker samsvar med en annen implementasjon, ikke sensitivitet i publisert forskning.
+
+
+Krysskontrollen bestod: 400/400 samsvar på syntetiske tilfeller i [CI-kjøring 52940842682](https://github.com/rolfmblindgren/grendel-research-audit/actions/runs/52940842682). Dette dokumenterer ikke ytelse på reelle artikler.
+
+## Låsbart kandidatmanifest (v0.4)
+
+```bash
+python -m src.manifest --out runs/dev-manifest-new
+```
+
+CLI-en henter kun utviklingsåret 2015. Cursor-paginering (side på inntil 1000, lite-metadata) lagrer råsvar, søk, tidspunkt og SHA-256. Et endret treffantall, gjentatt kilde-ID/cursor eller ufullstendig resultat gjør opptaket ugyldig. Identiteter dedupliseres via normalisert DOI og PMCID, med eksplisitt konfliktstatus. Kandidatene sorteres etter SHA-256 av en fast seed og kanonisk ID, uavhengig av API-rekkefølgen. Utvalg skjer først etter dokumentert manuell vurdering i rangrekkefølge; ingen kan hoppes over før målantallet er nådd. Manifest og vurderingsskjema opprettes separat og overskrives ikke.
+
+Utviklingssøk 31.12.2026: første flersidesøk avvist på grunn av duplikat og avvik i antall. En ny enkeltforespørsel gav 410 unike kandidater, ingen identitetskonflikter. Manifestets SHA-256: `f34a916e5c75963a69dec1f3e7ab7430e89b2659799550351109743b8e03210c`. Dette er ikke 410 bekreftet kvalifiserte artikler. Ingen er manuelt vurdert i manifestet. Råmetadata og vurderingsskjema er lokale; reproduksjon av samme manifest krever samme arkiverte råsvar, ikke bare en ny live-forespørsel. Hovedutvalget er ikke hentet.
