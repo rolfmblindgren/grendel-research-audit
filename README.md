@@ -134,3 +134,24 @@ Deskriptive kandidater kan godkjennes for videre granularitetsvurdering, men det
 **Validering:** En egen vurderer må telle alle relevante rapporterte tester i et avgrenset referansesett uten å bruke kandidatlisten, inkludert tester ekstraktoren ikke fant. Deretter kobles referanseenheter til kandidater via artikkelhash, kildeanker og resultatidentitet. To uavhengige vurderinger og avklaring av uenighet før sammenlikning med automatisk resultat. Evaluer ekstraksjonsdekning separat fra feilklassifisering; rapporter TP/FP/FN/TN, usikkerhet og andel ikke kontrollerbare. Kandidatlisten alene kan ikke estimere sensitivitet eller spesifisitet. Ingen vurderinger av de reelle kandidatene er gjennomført ennå.
 
 Separat fremtidig spor: [EIBI – revisjonsplan](protocol/eibi-research-track.md). ADHD-protokollen er uendret.
+
+## Uavhengig referanseinventar (v0.6)
+
+```bash
+python -m src.reference prepare runs/PMC*/source.xml --out runs/reference-A
+```
+
+Vurderer A åpner lokal `source-review.html` og fyller ut `reference.csv` og `completion.csv` uten tilgang til automatiske resultater. Gjenta med en egen mappe for vurderer B, kartlegg alle unike hypotesetester som omfattes av den avtalte kodeboken, også de med ufullstendig notasjon. XML-visningen kan mangle figurer, eksterne supplementer og matematisk struktur; bruk originalartikkelen og logg avgrensningene. Referanseenhet: én unik test per artikkel og resultatidentitet (utfall, gruppe, tidspunkt, modell, kontrast). Ikke tell samme test om igjen i tabell, sammendrag og tekst. Adjudikasjon gjøres uten maskinens resultater, og dokumenteres separat.
+
+Lås adjudikert referanse, eksempel med manuelt ferdigstilte CSV-er:
+
+```bash
+python -m src.reference lock --bundle runs/reference-A --reference runs/adjudicated.csv --completion runs/adjudicated-completion.csv --out runs/reference-lock.json
+python -m src.reference link --bundle runs/reference-A --reference runs/adjudicated.csv --completion runs/adjudicated-completion.csv --lock runs/reference-lock.json --out runs/linkage runs/PMC*
+# Fyll ut links.csv manuelt med match, duplicate, extraneous eller out_of_scope.
+python -m src.reference score --bundle runs/reference-A --reference runs/adjudicated.csv --completion runs/adjudicated-completion.csv --lock runs/reference-lock.json --links runs/linkage/links.csv --out runs/validation-metrics.json runs/PMC*
+```
+
+Lås og korpusbinding avviser endrede referansedata, ukjente kildeankere, manglende komplett gjennomgang og manglende koblinger. Låsen beviser ikke at vurdereren var uavhengig eller faktisk fant alle resultater; dette krever arbeidsprosedyre. For teststatistikk/p-verdi beregnes dekningsgrad, deduplisert ekstraksjonspresisjon, betinget sensitivitet/spesifisitet blant klassifiserte kontrollerbare resultater, klassifikasjonsdekning og samlet gjenfinningsrate for referansebekreftede avvik (også manglende/uklassifiserte). Ikke-kontrollerbare referanseenheter rapporteres separat. Udefinerte nevnere gir null (JSON null, ikke null prosent). Ingen reell fasit eller validitetsestimat er etablert. GRIM/GRIMMER trenger en egen referansekodebok.
+
+EIBI: [foreløpig kohortkart](protocol/eibi-cohort-map.md) er utarbeidet uten endring av ADHD-protokollen.
