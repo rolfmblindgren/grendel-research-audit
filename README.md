@@ -86,3 +86,17 @@ Se `tests/granularity_fixture.csv` for felter. Opplysningene skal kontrolleres m
 Kildene er Brown & Heathers (2017), [GRIM](https://doi.org/10.1177/1948550616673876); Anaya (2016), [GRIMMER](https://doi.org/10.7287/peerj.preprints.2400v1); og [Analytic-GRIMMER i scrutiny](https://cran.rstudio.com/web/packages/scrutiny/vignettes/grimmer.html). Python-implementeringen er uavhengig og skal kryssvalideres mot R/scrutiny før protokollfrys.
 
 GRIMMEST (granularitetskontroll av teststatistikker) er en mulig utforskende utvidelse. Anaya omtalte den i [2017](https://statmodeling.stat.columbia.edu/2017/02/08/authority-figures-spread-happy-talk-still-dont-get-it/). Den er ikke implementert eller del av det primære pilotendepunktet.
+
+## Tabelluttrekk og uavhengig krysskontroll (v0.3)
+
+```bash
+python -m src.table_extract runs/PMC4588418/source.xml --out runs/PMC4588418/tables
+python -m src.cross_validate --out runs/cross-validation/cases.csv
+Rscript R/cross_validate_scrutiny.R runs/cross-validation/cases.csv runs/cross-validation/results.csv
+```
+
+Tabellmodulen utvider HTML-tabellen i JATS, inkludert rowspan og colspan, uten å miste celleankere. Den hopper over grafiske, nøstede og uregelmessige tabeller og logger begrunnelsen. Den rekonstruerer bare teststatistikk/p-verdi fra entydige kolonneoverskrifter og samme fysiske rad, og slutter aldri frihetsgrader fra gruppestørrelse. Mulig justering eller uklar statistisk kontekst forblir ikke kontrollerbar. Tabelltreff er egne kandidater; de må dedupliseres mot tekstuttrekk før estimater beregnes.
+
+Beskrivende kandidater eksporteres til `granularity_candidates.csv` med individuelle ankere for middelverdi, SD og eventuelt rapportert n. Parenteser og ±-notasjon er ikke i seg selv bevis på at tallet er SD; en overskrift med n er heller ikke bevis på effektivt n i hvert resultat. Data_type, scale_anchor, items og sd_definition står derfor tomme til manuell gjennomgang. Ikke send kandidatene rett til GRIM som validerte inngangsdata.
+
+Syntetisk krysskontroll: 400 separat genererte tilfeller (100 positive og 100 negative per regel, med mulig gjentakelse av samme kombinasjon), uten skalagrenser, registrert Python-utfall og forventet utfall fra konstruksjonen. R-skriptet kjører den samme tabellen gjennom scrutiny 1.0.0 med eksplisitt antall desimaler og utvalgs-SD. Eventuelle avvik skal synliggjøres, ikke filtreres bort. CI lagrer både inndata og resultat-CSV som artefakt. Dette utforsker samsvar med en annen implementasjon, ikke sensitivitet i publisert forskning.
