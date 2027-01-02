@@ -1,37 +1,39 @@
-# EIBI – separat revisjonsspor (forslag, ikke forhåndsregistrert)
+# EIBI — separate audit track (proposal; not preregistered)
 
-## Hensikt
+English translation of the [original Norwegian proposal](eibi-research-track.nb.md). The initial source list is not a completed systematic search.
 
-Undersøke statistisk etterprøvbarhet og rapporteringskvalitet i forskning på tidlig intensiv atferdsintervensjon for autistiske barn (EIBI). Ingen forhåndsantakelse om positiv eller negativ behandlingseffekt. ADHD-piloten forblir uendret. Dette er en avgrenset metodeplan, ikke kliniske anbefalinger.
+## Purpose
 
-## Første referansegrunnlag
+Examine statistical reproducibility and reporting quality in research on Early Intensive Behavioral Intervention (EIBI) for autistic children. No prior assumption of positive or negative treatment effects. The ADHD pilot remains unchanged. This is a methodological plan, not clinical recommendations.
 
-- Lovaas (1987), [PMID 3571656](https://pubmed.ncbi.nlm.nih.gov/3571656/): historisk primærstudie. Tilgang til lovlig fulltekst må avklares.
-- McEachin, Smith og Lovaas (1993), [PMID 8427693](https://pubmed.ncbi.nlm.nih.gov/8427693/): oppfølging av samme kohort, ikke uavhengig replikasjon.
-- Reichow et al. (2018), [Cochrane CD009260](https://www.cochrane.org/evidence/CD009260_early-intensive-behavioral-intervention-eibi-increasing-functional-behaviors-and-skills-young): fem studier; evidensgrunnlaget har metodiske begrensninger. Bruk referanselisten som innledende kartleggingsramme.
-- Rodgers et al. (2020), [HTA](https://doi.org/10.3310/hta24350): systematisk oversikt med individuell deltakerdata for 15 av 20 studier.
-- Rodgers et al. (2021), [IPD-metaanalyse](https://doi.org/10.1177/1362361320985680): overlappende evidensgrunnlag med 2020-rapporten; ikke tell som uavhengig bekreftelse.
+## Initial reference base
 
-Dette er startpunkter, ikke en ferdig litteraturliste. Oppdater søk i PubMed og Europe PMC, dokumenter søkedato og full treffliste, inkluder også studier uten fordelaktige utfall. Søkeforslag: (autism OR autistic OR ASD) AND ("early intensive behavioral intervention" OR "early intensive behavioural intervention" OR EIBI OR "intensive applied behavior analysis" OR "intensive applied behaviour analysis"). Utvid via referanser og siteringer etter dokumenterte regler. Søket er ikke kjørt som formelt utvalg.
+- Lovaas (1987), [PMID 3571656](https://pubmed.ncbi.nlm.nih.gov/3571656/): historical primary study. Lawful full-text access must be established.
+- McEachin, Smith and Lovaas (1993), [PMID 8427693](https://pubmed.ncbi.nlm.nih.gov/8427693/): follow-up of the same cohort, not an independent replication.
+- Reichow et al. (2018), [Cochrane CD009260](https://www.cochrane.org/evidence/CD009260_early-intensive-behavioral-intervention-eibi-increasing-functional-behaviors-and-skills-young): five studies; methodological limitations in the evidence base. Use the reference list as an initial mapping frame.
+- Rodgers et al. (2020), [HTA](https://doi.org/10.3310/hta24350): systematic review with individual participant data for 15 of 20 studies.
+- Rodgers et al. (2021), [IPD meta-analysis](https://doi.org/10.1177/1362361320985680): overlapping evidence with the 2020 report; do not count as independent confirmation.
 
-## Forslag til revisjonsdesign
+These are starting points, not a completed bibliography. Update PubMed and Europe PMC searches, document the search date and complete results, and include studies without favourable outcomes. Suggested search: (autism OR autistic OR ASD) AND ("early intensive behavioral intervention" OR "early intensive behavioural intervention" OR EIBI OR "intensive applied behavior analysis" OR "intensive applied behaviour analysis"). Expand through references and citations using documented rules. The search has not been run as a formal selection exercise.
 
-Kartlegg sammenliknende primærstudier av omfattende, tidlig ABA-baserte intervensjoner, randomiserte og ikke-randomiserte separat. Ingen vilkårlig minimumseffekt. Definer alder ved start, intensitet og hvilken intervensjon som kvalifiserer før screening. Regel for avgrensning fra andre ABA-intervensjoner og naturalistiske utviklingsintervensjoner må fryses. Én kohort-ID, flere rapport-ID-er; følg samme deltakere og tidspunkter. Ikke ekskluder manglende fulltekst fra oversikten over identifiserte studier; noter den som ikke tilgjengelig for den automatiske revisjonen. Opprett egen forhåndsregistrering før systematiske kontroller.
+## Proposed audit design
 
-### Numerisk revisjon
+Map comparative primary studies of comprehensive early ABA-based interventions, separating randomised and non-randomised studies. Do not impose an arbitrary minimum treatment effect. Define age at intervention onset, intensity and eligible interventions before screening. Freeze distinctions from other ABA interventions and naturalistic developmental interventions. Assign one cohort ID and multiple report IDs; track overlapping participants and time points. Do not exclude studies without available full text from the inventory of identified studies; record them as unavailable for automated auditing. Create a separate prospective registration before systematic checks.
 
-- Rapporter n per gruppe, måletidspunkt og analyse (ikke bare n i tabelloverskrift).
-- p-verdi, teststatistikk, frihetsgrader, konfidensintervall, effektstørrelser og skaladefinisjoner.
-- GRIM/GRIMMER bare dersom data faktisk ligger på kjent diskret rutenett. IQ-standardisering, aldersnormerte Vineland-skårer og sammensatte eller proraterte skårer er ikke automatisk heltallsdata.
-- Kontroller frafall, ITT versus per-protokoll, om endringsskårer krever pre–post-korrelasjon, og om gruppe- eller individnivå er riktig analyseenhet.
-- Estimater fra metaanalyser krever egne kontroller, inkludert vekter, heterogenitet og avhengige effekter. Nåværende verktøy kan ikke automatisk gjøre dette.
+### Numerical audit
 
-### Metodisk revisjon (egen akse)
+- Record n for each group, time point and analysis, rather than only the table-header n.
+- Capture p-values, test statistics, degrees of freedom, confidence intervals, effect sizes and scale definitions.
+- Apply GRIM/GRIMMER only when the data are genuinely on a known discrete grid. Standardised IQ, age-normed Vineland scores and composite or prorated scores are not automatically integer data.
+- Check attrition, intention-to-treat versus per-protocol analysis, whether change scores require pre–post correlations, and appropriate individual versus group analysis units.
+- Meta-analytic estimates require additional checks, including weights, heterogeneity and dependent effects. The current tools cannot automatically perform these checks.
 
-- Allokering, seleksjon, baselineforskjeller, konfundering og uavhengig/blindet utfallsvurdering; RoB 2 og ROBINS-I der de passer.
-- Endepunkter: adaptiv fungering, kognisjon, språk, deltakelse, livskvalitet, belastninger og rapporterte uønskede hendelser. Manglende rapportering er ikke fravær av skade.
-- Testbytte, normer, gulveffekt og om måleinstrumenter er sammenliknbare på tvers av tid og grupper.
-- Registrerte utfall, protokollavvik, selektiv rapportering, forskerallegianse og apparente kohortoverlapp.
-- Behandle matematisk inkonsistens, risiko for systematiske skjevheter og behandlingseffekt som tre ulike spørsmål.
+### Methodological audit (separate dimension)
 
-Praktisk første etappe: avgrens populasjon og intervensjon, lag kohortkart fra referanselistene, test tilgjengeligheten av fulltekster, lag separat kodebok. Ikke bruk ADHD-utviklingsmaterialet til å justere EIBI-utfall etter å ha sett resultater.
+- Allocation, selection, baseline imbalance, confounding and independent/blinded outcome assessment; use RoB 2 and ROBINS-I where applicable.
+- Outcomes: adaptive functioning, cognition, language, participation, quality of life, burden and reported adverse events. Absence of reporting is not absence of harm.
+- Changes in tests, norms, floor effects and measurement comparability across time and groups.
+- Registered outcomes, protocol deviations, selective reporting, researcher allegiance and apparent cohort overlap.
+- Treat mathematical inconsistency, risk of bias and treatment effect as distinct questions.
+
+First practical stage: define population and intervention, create a cohort map from reference lists, test full-text accessibility and develop a separate codebook. Do not use the ADHD development material to adjust EIBI outcomes after observing results.

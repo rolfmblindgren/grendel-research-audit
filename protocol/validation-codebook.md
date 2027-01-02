@@ -2,6 +2,8 @@
 
 **Status: 2026-12-31.** English operational revision of v0.10; not approved or preregistered. No independent human assessment has yet been performed. The ten purposively selected 2015 development articles and their machine outputs have been exposed and are calibration material only.
 
+The [original Norwegian v0.10 draft](validation-codebook.nb.md) is preserved for provenance; this newer English version governs the proposed workflow, subject to approval.
+
 ## Scope and phases
 
 1. **Calibration:** use the ten exposed 2015 articles and synthetic exercises. Resolve ambiguity about units, scope and rounding. Document revisions. Do not count calibration towards independent performance.

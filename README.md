@@ -6,6 +6,8 @@ Grendel is a reproducible workflow for auditing numerical consistency in publish
 
 **Collaborators and methodological feedback are welcome**, particularly on validation, extraction coverage, statistical assumptions and related research. See the [draft validation codebook](protocol/validation-codebook.md) and the [empirical research design](protocol/empirical-research-design-20261231.md).
 
+See also the [research governance and AI-use disclosure](protocol/research-governance.md), [contribution and language policy](CONTRIBUTING.md), [research landscape](protocol/research-landscape-20261231.md) and [historical Norwegian README](README.nb.md). English is the working language for research-facing materials; the Norwegian archive is retained for provenance.
+
 Project plan (Norwegian): https://chatgpt.com/space/page_b5051c9df7008191a828b70cede7eb20
 
 ## Installation and usage
@@ -178,9 +180,11 @@ Requires R/statcheck 1.6.1. The fixed development manifest binds the ten 2015 ar
 
 Complete run: 10/10, 2 statcheck hits, 1 flag, no decision flags ([CI 52948883987](https://github.com/rolfmblindgren/grendel-research-audit/actions/runs/52948883987)). [Exploratory cross-check and source example](protocol/development-statcheck-review.md). Improved traceability binds each statcheck hit to its segment ordinal and raw-hit hash and reports an exact raw-text match within the same segment, but does not establish automatic semantic linkage. No raw article text is included in the CI artifact; no validated error rate has been established.
 
+In the subsequent [CI run 52953696618](https://github.com/rolfmblindgren/grendel-research-audit/actions/runs/52953696618), both statcheck hits were matched exactly to Grendel text candidates at the raw-match and segment level. The flagged p=0.000 example was consistent with rounding under the standard reference distribution; the other candidate was not classified by Grendel. This is exploratory, AI-assisted source review, not an independent human reference. The ten articles yielded 33 textual test candidates, 55 table test candidates and 217 descriptive candidates; these are not unique confirmed tests or error counts.
+
 ## Independent double assessment and adjudication (v0.10)
 
-[Draft validation codebook](protocol/validation-codebook.md). The ten exposed development articles are calibration material; a new, separate 2015 sample is proposed for blinded validation, not the main sample. No new articles have been retrieved or assessed.
+[Draft validation codebook](protocol/validation-codebook.md) and [reviewer instructions](protocol/validation/reviewer-instructions.md). The ten exposed development articles are calibration material; a new, separate 2015 sample is proposed for blinded validation, not the main sample. No new articles have been retrieved or assessed.
 
 After A and B have independently locked their complete source-based assessments (see v0.6), a third reviewer must resolve differences before machine results are revealed:
 
